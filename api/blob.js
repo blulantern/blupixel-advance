@@ -3,7 +3,7 @@
 import { isAuthed, json, unauthorized, badMethod } from './_auth.js';
 import { openBlob, deleteBlob, saveLocalBlob, validBlobPath, validStoredPath, mode } from './_storage.js';
 
-export default async function handler(request) {
+async function handler(request) {
   if (!isAuthed(request)) return unauthorized();
   const pathname = new URL(request.url).searchParams.get('pathname');
   if (!validStoredPath(pathname)) return json({ error: 'Bad pathname' }, { status: 400 });
@@ -23,3 +23,6 @@ export default async function handler(request) {
   }
   return badMethod();
 }
+
+// Vercel calls a Web-standard handler through a default export with a fetch method.
+export default { fetch: handler };

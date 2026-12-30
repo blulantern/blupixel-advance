@@ -2,7 +2,7 @@
 import { isAuthed, json, unauthorized, badMethod } from './_auth.js';
 import { readDb, writeDb } from './_storage.js';
 
-export default async function handler(request) {
+async function handler(request) {
   if (!isAuthed(request)) return unauthorized();
   if (request.method === 'GET') return json(await readDb());
   if (request.method === 'PUT') {
@@ -14,3 +14,6 @@ export default async function handler(request) {
   }
   return badMethod();
 }
+
+// Vercel calls a Web-standard handler through a default export with a fetch method.
+export default { fetch: handler };

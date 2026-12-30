@@ -21,7 +21,7 @@ http.createServer(async (req, res) => {
       if (!mod) { res.writeHead(404).end('No such function'); return; }
       const hasBody = !['GET', 'HEAD'].includes(req.method);
       const request = new Request(url, { method: req.method, headers: req.headers, body: hasBody ? Readable.toWeb(req) : undefined, duplex: hasBody ? 'half' : undefined });
-      const response = await mod.default(request);
+      const response = await mod.default.fetch(request);
       res.writeHead(response.status, Object.fromEntries(response.headers));
       if (response.body) Readable.fromWeb(response.body).pipe(res); else res.end();
       return;

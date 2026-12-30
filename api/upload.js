@@ -5,7 +5,7 @@ import { handleUpload } from '@vercel/blob/client';
 import { isAuthed, json, badMethod } from './_auth.js';
 import { validBlobPath } from './_storage.js';
 
-export default async function handler(request) {
+async function handler(request) {
   if (request.method !== 'POST') return badMethod();
   let body;
   try { body = await request.json(); } catch { return json({ error: 'Bad JSON' }, { status: 400 }); }
@@ -24,3 +24,6 @@ export default async function handler(request) {
     return json({ error: error.message }, { status: 400 });
   }
 }
+
+// Vercel calls a Web-standard handler through a default export with a fetch method.
+export default { fetch: handler };

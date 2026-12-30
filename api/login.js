@@ -1,6 +1,6 @@
 import { checkPassword, hasPassword, sessionCookie, json, badMethod } from './_auth.js';
 
-export default async function handler(request) {
+async function handler(request) {
   if (request.method !== 'POST') return badMethod();
   if (!hasPassword()) return json({ error: 'APP_PASSWORD is not set on the server.' }, { status: 503 });
   let password = '';
@@ -11,3 +11,6 @@ export default async function handler(request) {
   }
   return json({ ok: true }, { headers: { 'set-cookie': sessionCookie(request) } });
 }
+
+// Vercel calls a Web-standard handler through a default export with a fetch method.
+export default { fetch: handler };
