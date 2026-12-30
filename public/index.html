@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BluPixel Advance</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="BluPixel">
 <meta name="claude:search" content="A personal Game Boy Advance emulator in the browser, running the mGBA core. You upload your own GBA, GB and GBC game files, pick a save file, save state and cheats before launching, and play in a sized window or full screen. Saves sync to cloud storage, other emulators' saves can be imported, and keyboard, mouse and controller buttons are remappable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -213,7 +217,11 @@ body:has(#v-play.handheld:not([hidden])) :is(.top,footer){display:none}
   background:linear-gradient(165deg,color-mix(in srgb,var(--shell) 80%,#fff) 0%,var(--shell) 42%,color-mix(in srgb,var(--shell) 80%,#000) 100%);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -10px 30px rgba(0,0,0,.22)}
 #v-play.handheld .screen{border-radius:5px;box-shadow:0 0 0 4px #0b1220,0 0 0 5px rgba(255,255,255,.22),0 8px 18px rgba(0,0,0,.3)}
-#v-play.handheld .brand{display:block;font:600 12px Sora,sans-serif;letter-spacing:.04em;color:var(--shell-ink);opacity:.85}
+/* The wordmark is pressed into the shell: a darker cut of the shell colour, a shadow on its upper
+   edge and a highlight on its lower one, all mixed from --shell so every skin gets the same engraving. */
+#v-play.handheld .brand{display:block;font:italic 600 13px Sora,sans-serif;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;white-space:nowrap;
+  color:color-mix(in srgb,var(--shell) 60%,#000);text-shadow:0 -1px 0 rgba(0,0,0,.3),0 1px 0 color-mix(in srgb,var(--shell) 50%,#fff)}
+#v-play.handheld .brand b{font-weight:700;font-size:15px;letter-spacing:.1em}
 #v-play.handheld .pad{display:grid!important;gap:0}
 #v-play.handheld .pad button{background:var(--btn);color:var(--btn-ink);font-weight:700;box-shadow:0 3px 0 var(--btn-lo),0 6px 12px rgba(0,0,0,.28);transition:transform .06s,background .06s,box-shadow .06s}
 #v-play.handheld .pad button.held{transform:translateY(2px) scale(.94);background:color-mix(in srgb,var(--btn) 76%,#000);box-shadow:0 1px 0 var(--btn-lo),0 0 0 7px rgba(255,255,255,.45)}
@@ -279,7 +287,7 @@ body:has(#v-play.handheld:not([hidden])) :is(.top,footer){display:none}
   </div>
   <div class="stage" id="stage">
     <div class="screen" id="screen"><canvas id="canvas" width="240" height="160" tabindex="0" aria-label="Game screen"></canvas></div>
-    <div class="brand" aria-hidden="true">Blu<span>Pixel</span> Advance</div>
+    <div class="brand" aria-hidden="true"><b>BluPixel</b> Advance</div>
     <div class="toast" id="toast"></div>
     <div class="load-ov" id="p-load" hidden><div><div id="p-load-txt">Loading…</div><div class="bar"><i id="p-load-bar"></i></div></div></div>
     <div class="pad" id="pad" hidden>
