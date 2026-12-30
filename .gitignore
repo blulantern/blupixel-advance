@@ -1,0 +1,10 @@
+node_modules
+.vercel
+.env*
+!.env.example
+.data
+*.gba
+*.gbc
+*.gb
+*.sav
+blupixel-library*.zip

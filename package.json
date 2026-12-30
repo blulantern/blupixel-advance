@@ -1,0 +1,14 @@
+{
+  "name": "blupixel-advance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BluPixel Advance: a personal Game Boy Advance emulator web app (mGBA core) with cloud saves.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:blob-client": "esbuild node_modules/@vercel/blob/dist/client.js --bundle --format=esm --platform=browser --minify --outfile=public/blob-client.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "@vercel/blob": "^3.0.1" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

@@ -1,0 +1,4 @@
+mgba.js and mgba.wasm: mGBA 0.11-dev compiled to WebAssembly, from the npm package
+@thenick775/mgba-wasm 1.1.1 (single-threaded build). Copyright (c) 2013-2024 Jeffrey Pfau and contributors.
+Licensed under the Mozilla Public License 2.0: https://mozilla.org/MPL/2.0/
+Source: https://github.com/thenick775/mgba/tree/feature/wasm  ·  https://mgba.io
