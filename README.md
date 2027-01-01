@@ -1,3 +1,7 @@
+What started as an obsession with sneaking in Pokémon sessions wherever I could has grown into a web-based Game Boy emulator. Load your own ROMs, play in the browser on any device, and pick up right where you left off from anywhere.
+
+This project focuses on Game Boy emulation, but it is also the foundation for **blupixel-max**, which extends the same idea across handhelds and consoles all the way up to the Dreamcast.
+
 # BluPixel Advance
 
 A personal Game Boy Advance / Game Boy / Game Boy Color emulator that runs in the browser
